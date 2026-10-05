@@ -15,12 +15,12 @@ const projects = [
   {
     tag: '[ DATA - 01 ]',
     title: 'Innovation',
-    image: '/images/projects/innovation.png',
+    image: '/images/projects/Innovation2.0.png',
     description:
       'Beyond Imagination into Innovation — digital interactive platform and community hub for JIIT Noida.',
     stack: ['REACT', 'NEXT.JS', 'TAILWIND', 'MOTION'],
     accent: '#4f46e5',
-    link: 'https://www.innovationjiit.in',
+    link: 'https://www.innovationjiit.in/ride-hack-2026/index.html',
   },
   {
     tag: '[ DATA - 02 ]',
