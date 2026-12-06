@@ -518,7 +518,7 @@ function ResumeCard() {
             className="font-syne font-bold uppercase tracking-tight text-white"
             style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.25rem)' }}
           >
-            <DistortText text="Curriculum Vitae" strength={0.5} />
+            <DistortText text="Resume" strength={0.5} />
           </h3>
           <p className="mt-1.5 text-sm md:text-base text-white/55">
             Om Tripathi — Full Stack Developer &amp; AI Systems Builder
