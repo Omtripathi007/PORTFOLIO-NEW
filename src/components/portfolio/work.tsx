@@ -484,6 +484,9 @@ export default function Work() {
       </div>
 
       <div className="mx-auto max-w-[1600px]">
+        {/* Embedded Resume Card */}
+        <ResumeCard />
+
         {/* Cards */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-7">
           {projects.map((p, idx) => (
@@ -492,6 +495,111 @@ export default function Work() {
         </div>
       </div>
     </section>
+  );
+}
+
+const resumeTags = ['FULL STACK', 'AI SYSTEMS', 'NEXT.JS', 'PDF DOCUMENT'];
+
+function ResumeCard() {
+  return (
+    <div className="work-card group relative mb-8 md:mb-12 rounded-3xl overflow-hidden card-surface border border-white/10 hover:border-lime/30 transition-colors duration-300">
+      {/* Header */}
+      <div className="p-6 md:p-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 border-b border-white/10">
+        <div>
+          <div className="flex items-center gap-3 mb-3">
+            <span className="px-2.5 py-1 rounded-full border border-lime/30 bg-lime/5 text-lime text-[10px] uppercase tracking-[0.25em]">
+              [ RESUME · CV ]
+            </span>
+            <span className="text-[10px] uppercase tracking-[0.25em] text-white/40">
+              Interactive Preview
+            </span>
+          </div>
+          <h3
+            className="font-syne font-bold uppercase tracking-tight text-white"
+            style={{ fontSize: 'clamp(1.5rem, 2.6vw, 2.25rem)' }}
+          >
+            <DistortText text="Curriculum Vitae" strength={0.5} />
+          </h3>
+          <p className="mt-1.5 text-sm md:text-base text-white/55">
+            Om Tripathi — Full Stack Developer &amp; AI Systems Builder
+          </p>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="/Resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-white/15 bg-white/[0.03] hover:border-white/40 text-xs uppercase tracking-[0.2em] text-white/80 hover:text-white transition-all"
+          >
+            <span>Open Full</span>
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M7 17L17 7M17 7H8M17 7V16" />
+            </svg>
+          </a>
+          <a
+            href="/Resume.pdf"
+            download="Om_Tripathi_Resume.pdf"
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-lime/40 bg-lime/10 hover:bg-lime text-lime hover:text-black text-xs font-medium uppercase tracking-[0.2em] transition-all"
+          >
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2">
+              <path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+            </svg>
+            <span>Download PDF</span>
+          </a>
+        </div>
+      </div>
+
+      {/* Embedded PDF Viewer */}
+      <div className="relative w-full h-[520px] sm:h-[660px] md:h-[820px] lg:h-[920px] bg-[#111111]">
+        <object
+          data="/Resume.pdf#view=FitH&navpanes=0"
+          type="application/pdf"
+          aria-label="Om Tripathi Resume PDF"
+          className="w-full h-full block"
+        >
+          <div className="w-full h-full flex flex-col items-center justify-center p-8 text-center gap-5 bg-[#0f0f0f]">
+            <p className="text-sm md:text-base text-white/65 max-w-md">
+              Inline PDF preview is not supported in this browser. You can open or download the resume directly below.
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="/Resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-5 py-2.5 rounded-full border border-white/20 bg-white/[0.04] text-xs uppercase tracking-[0.2em] text-white hover:border-lime/50 transition-colors"
+              >
+                Open Resume PDF
+              </a>
+              <a
+                href="/Resume.pdf"
+                download="Om_Tripathi_Resume.pdf"
+                className="px-5 py-2.5 rounded-full bg-lime text-black text-xs font-semibold uppercase tracking-[0.2em] hover:opacity-90 transition-opacity"
+              >
+                Download Resume
+              </a>
+            </div>
+          </div>
+        </object>
+      </div>
+
+      {/* Footer tags */}
+      <div className="px-6 py-4 md:px-8 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          {resumeTags.map((tag) => (
+            <span
+              key={tag}
+              className="px-2.5 py-1 rounded-md border border-white/10 bg-white/[0.03] text-[10px] uppercase tracking-[0.2em] text-white/60"
+            >
+              {tag}
+            </span>
+          ))}
+        </div>
+        <span className="text-[10px] uppercase tracking-[0.25em] text-white/40">
+          Scroll inside to read all pages
+        </span>
+      </div>
+    </div>
   );
 }
 
